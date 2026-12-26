@@ -1,0 +1,596 @@
+{
+  "scope": "wanchuang",
+  "audit_date": "2026-12-26",
+  "method": "Union of the 2026-12-25 baseline archive and the 2026-12-26 incremental archive; incremental entries override baseline entries.",
+  "base_release": "https://github.com/JJDX-103/arc3d-data/releases/tag/data-2026-12-25",
+  "base_archive_assets": [
+    "wanchuang.tar.zst.part-000",
+    "wanchuang.tar.zst.part-001"
+  ],
+  "incremental_release": "https://github.com/JJDX-103/arc3d-data/releases/tag/wanchuang-incremental-2026-12-26",
+  "incremental_archive_asset": "wanchuang-incremental-20261225-to-20261226.tar.zst",
+  "member_counts": {
+    "base": 4382,
+    "incremental": 488,
+    "combined_unique": 4858
+  },
+  "symlink_counts": {
+    "combined": 19,
+    "absolute": 13,
+    "relative": 6,
+    "complete": 19,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "link": "wanchuang/Checkpoint_b_input/checksums.sha256",
+      "raw_target": "checksums_v014.sha256",
+      "link_kind": "relative",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/checksums_v014.sha256",
+      "portable_relative_target": "checksums_v014.sha256",
+      "target_type": "file",
+      "target_in_uploaded_archives": true,
+      "link_origin": "incremental-2026-12-26",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 0,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 234814,
+      "base_target_entries": 0,
+      "incremental_target_entries": 1,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/checksums.sha256",
+          "raw": "checksums_v014.sha256",
+          "canonical": "wanchuang/Checkpoint_b_input/checksums_v014.sha256",
+          "kind": "relative"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/datasets/ground_17_raw_mathes15",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "portable_relative_target": "../../checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 46,
+        "dir": 5,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 27638645,
+      "base_target_entries": 51,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/datasets/ground_17_raw_mathes15",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "canonical": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/inputs",
+      "raw_target": "../checkpoint_a_input/runtime/inputs",
+      "link_kind": "relative",
+      "archive_relative_target": "wanchuang/checkpoint_a_input/runtime/inputs",
+      "portable_relative_target": "../checkpoint_a_input/runtime/inputs",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1493,
+        "dir": 203,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 1633194292,
+      "base_target_entries": 1696,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/inputs",
+          "raw": "../checkpoint_a_input/runtime/inputs",
+          "canonical": "wanchuang/checkpoint_a_input/runtime/inputs",
+          "kind": "relative"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/preview00",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview00",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview00",
+      "portable_relative_target": "runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview00",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 1,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 2494824,
+      "base_target_entries": 2,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/preview00",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview00",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview00",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/preview01",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview01",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview01",
+      "portable_relative_target": "runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview01",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 1,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 2492563,
+      "base_target_entries": 2,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/preview01",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview01",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview01",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/preview02",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview02",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview02",
+      "portable_relative_target": "runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview02",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 1,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 2502305,
+      "base_target_entries": 1,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 1,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/preview02",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview02",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview02",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/preview03",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview03",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview03",
+      "portable_relative_target": "runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview03",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "incremental-2026-12-26",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 1,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 9066683,
+      "base_target_entries": 0,
+      "incremental_target_entries": 2,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/preview03",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview03",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview03",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/preview04",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview04",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview04",
+      "portable_relative_target": "runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview04",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "incremental-2026-12-26",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 1,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 9065436,
+      "base_target_entries": 0,
+      "incremental_target_entries": 2,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/preview04",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview04",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview04",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/preview05",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview05",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview05",
+      "portable_relative_target": "runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview05",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "incremental-2026-12-26",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 1,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 9069411,
+      "base_target_entries": 0,
+      "incremental_target_entries": 2,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/preview05",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview05",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/outputs/preview05",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/project",
+      "raw_target": "runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+      "link_kind": "relative",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+      "portable_relative_target": "runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 823,
+        "dir": 71,
+        "symlink": 1,
+        "other": 0
+      },
+      "target_file_bytes": 180956965,
+      "base_target_entries": 699,
+      "incremental_target_entries": 195,
+      "incremental_overrides": 1,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/project",
+          "raw": "runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+          "kind": "relative"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225/data",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "portable_relative_target": "../../../../../checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 46,
+        "dir": 5,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 27638645,
+      "base_target_entries": 51,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225/data",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "canonical": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/data",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "portable_relative_target": "../../../../../checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 46,
+        "dir": 5,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 27638645,
+      "base_target_entries": 51,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/data",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "canonical": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/derived/cameras/camera_specs_v001.json",
+      "raw_target": "camera_specs_v002.json",
+      "link_kind": "relative",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/derived/cameras/camera_specs_v002.json",
+      "portable_relative_target": "camera_specs_v002.json",
+      "target_type": "file",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 0,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 24498,
+      "base_target_entries": 1,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/derived/cameras/camera_specs_v001.json",
+          "raw": "camera_specs_v002.json",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225/derived/cameras/camera_specs_v002.json",
+          "kind": "relative"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/runtime/workspaces/lead_ground/lead_ground/ground_17_raw_mathes15_20261225",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+      "portable_relative_target": "../../../projects/lead_ground/ground_17_raw_mathes15_20261225",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 823,
+        "dir": 71,
+        "symlink": 1,
+        "other": 0
+      },
+      "target_file_bytes": 180956965,
+      "base_target_entries": 699,
+      "incremental_target_entries": 195,
+      "incremental_overrides": 1,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/runtime/workspaces/lead_ground/lead_ground/ground_17_raw_mathes15_20261225",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_ground/ground_17_raw_mathes15_20261225",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/runtime/workspaces/lead_preview/lead_preview/ground_17_raw_mathes15_20261225",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225",
+      "portable_relative_target": "../../../projects/lead_preview/ground_17_raw_mathes15_20261225",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 841,
+        "dir": 83,
+        "symlink": 2,
+        "other": 0
+      },
+      "target_file_bytes": 3401803985,
+      "base_target_entries": 664,
+      "incremental_target_entries": 258,
+      "incremental_overrides": 4,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/runtime/workspaces/lead_preview/lead_preview/ground_17_raw_mathes15_20261225",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/projects/lead_preview/ground_17_raw_mathes15_20261225",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/verification.json",
+      "raw_target": "verification_v002.json",
+      "link_kind": "relative",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/verification_v002.json",
+      "portable_relative_target": "verification_v002.json",
+      "target_type": "file",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 1,
+        "dir": 0,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 4147,
+      "base_target_entries": 1,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/verification.json",
+          "raw": "verification_v002.json",
+          "canonical": "wanchuang/Checkpoint_b_input/verification_v002.json",
+          "kind": "relative"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/Checkpoint_b_input/workspace",
+      "raw_target": "runtime/workspaces/lead_ground/lead_ground",
+      "link_kind": "relative",
+      "archive_relative_target": "wanchuang/Checkpoint_b_input/runtime/workspaces/lead_ground/lead_ground",
+      "portable_relative_target": "runtime/workspaces/lead_ground/lead_ground",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 14,
+        "dir": 17,
+        "symlink": 1,
+        "other": 0
+      },
+      "target_file_bytes": 127285,
+      "base_target_entries": 32,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/Checkpoint_b_input/workspace",
+          "raw": "runtime/workspaces/lead_ground/lead_ground",
+          "canonical": "wanchuang/Checkpoint_b_input/runtime/workspaces/lead_ground/lead_ground",
+          "kind": "relative"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/checkpoint_a_input/ingest/ground_17_raw_mathes15_20261225",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/runtime/projects/ingest/ground_17_raw_mathes15_20261225",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/checkpoint_a_input/runtime/projects/ingest/ground_17_raw_mathes15_20261225",
+      "portable_relative_target": "../runtime/projects/ingest/ground_17_raw_mathes15_20261225",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 15,
+        "dir": 10,
+        "symlink": 1,
+        "other": 0
+      },
+      "target_file_bytes": 5510683,
+      "base_target_entries": 26,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/checkpoint_a_input/ingest/ground_17_raw_mathes15_20261225",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/runtime/projects/ingest/ground_17_raw_mathes15_20261225",
+          "canonical": "wanchuang/checkpoint_a_input/runtime/projects/ingest/ground_17_raw_mathes15_20261225",
+          "kind": "absolute-archive"
+        }
+      ]
+    },
+    {
+      "link": "wanchuang/checkpoint_a_input/runtime/projects/ingest/ground_17_raw_mathes15_20261225/data",
+      "raw_target": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "link_kind": "absolute-archive",
+      "archive_relative_target": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+      "portable_relative_target": "../../../../datasets/ground_17_raw_mathes15",
+      "target_type": "dir",
+      "target_in_uploaded_archives": true,
+      "link_origin": "base-2026-12-25",
+      "target_exists": true,
+      "target_counts": {
+        "file": 46,
+        "dir": 5,
+        "symlink": 0,
+        "other": 0
+      },
+      "target_file_bytes": 27638645,
+      "base_target_entries": 51,
+      "incremental_target_entries": 0,
+      "incremental_overrides": 0,
+      "missing_entries": [],
+      "symlink_chain": [
+        {
+          "from": "wanchuang/checkpoint_a_input/runtime/projects/ingest/ground_17_raw_mathes15_20261225/data",
+          "raw": "/root/autodl-tmp/mzf/wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "canonical": "wanchuang/checkpoint_a_input/datasets/ground_17_raw_mathes15",
+          "kind": "absolute-archive"
+        }
+      ]
+    }
+  ]
+}

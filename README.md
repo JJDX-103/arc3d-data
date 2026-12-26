@@ -11,6 +11,12 @@
 - [完整使用与恢复指南](INCREMENTAL_UPDATE_2026-12-26.md)
 - [488 项完整变更清单](https://github.com/JJDX-103/arc3d-data/releases/download/wanchuang-incremental-2026-12-26/CHANGE_MANIFEST.tsv)
 - [SHA-256 校验文件](https://github.com/JJDX-103/arc3d-data/releases/download/wanchuang-incremental-2026-12-26/SHA256SUMS.txt)
+- [19 个软连接的真实目标映射](SYMLINK_TARGET_MAP_2026-12-26.md)
+- [机器可读映射 TSV](SYMLINK_TARGET_MAP_2026-12-26.tsv)
+
+软连接审计合并了基线包和增量包：19 个软连接的目标均已上传，没有缺失原件，因此
+不需要额外数据压缩包。13 个绝对链接在其他恢复位置会失效，映射文档提供了目标路径和
+一键改为相对链接的方法。
 
 在已经恢复的 2026-12-25 基线上应用增量：
 
