@@ -2,7 +2,9 @@
 
 ## `ds-learn` 提示词（2026-12-26）
 
-当前 `ds-learn/prompt` 目录直接保存在仓库中，便于浏览和版本管理：
+当前 [`ds-learn/prompt`](ds-learn/prompt) 目录直接保存在仓库中，共 34 个文本提示词。
+其中 27 个 `*2.txt` 文件是「从原始观测构建第一版 Spec」的通用提示词，可从
+[`index2.txt`](ds-learn/prompt/index2.txt) 进入；原有 7 个专题提示词如下：
 
 - [`curb.txt`](ds-learn/prompt/curb.txt)：路缘与便道第一版 Spec 构建提示词
 - [`facility.txt`](ds-learn/prompt/facility.txt)：路边公共设施与街道家具第一版 Spec 构建提示词
