@@ -5,8 +5,12 @@
 当前 `ds-learn/prompt` 目录直接保存在仓库中，便于浏览和版本管理：
 
 - [`curb.txt`](ds-learn/prompt/curb.txt)：路缘与便道第一版 Spec 构建提示词
+- [`facility.txt`](ds-learn/prompt/facility.txt)：路边公共设施与街道家具第一版 Spec 构建提示词
+- [`guide-board.txt`](ds-learn/prompt/guide-board.txt)：道路标牌、街道名称牌与步行指引牌第一版 Spec 构建提示词
+- [`lamp.txt`](ds-learn/prompt/lamp.txt)：路灯、交通信号灯与行人过街信号设施第一版 Spec 构建提示词
 - [`traffic-marking.txt`](ds-learn/prompt/traffic-marking.txt)：地面标线 Spec 构建流程
 - [`tree.txt`](ds-learn/prompt/tree.txt)：树木第一版 Spec 构建提示词
+- [`vegetation.txt`](ds-learn/prompt/vegetation.txt)：地被、草地、灌木与绿篱第一版 Spec 构建提示词
 
 ## 2026-12-26 `wanchuang` 增量更新
 
