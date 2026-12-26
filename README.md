@@ -1,5 +1,13 @@
 # ARC3D data
 
+## `ds-learn` 提示词（2026-12-26）
+
+当前 `ds-learn/prompt` 目录直接保存在仓库中，便于浏览和版本管理：
+
+- [`curb.txt`](ds-learn/prompt/curb.txt)：路缘与便道第一版 Spec 构建提示词
+- [`traffic-marking.txt`](ds-learn/prompt/traffic-marking.txt)：地面标线 Spec 构建流程
+- [`tree.txt`](ds-learn/prompt/tree.txt)：树木第一版 Spec 构建提示词
+
 ## 2026-12-26 `wanchuang` 增量更新
 
 相对于 2026-12-25 基线，本次检测到 435 个新增普通文件、3 个新增符号链接、

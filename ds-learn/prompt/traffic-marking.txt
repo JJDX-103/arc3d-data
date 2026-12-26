@@ -1,0 +1,197 @@
+# ARC3D 地面标线 Spec 构建流程总结
+
+本文总结已在实际场景中跑通的地面标线 Spec 构建流程，可作为后续任务的执行提示词。
+
+## 1. 目标与修改边界
+
+- 根据项目现有输入构建或修订 street Spec 中的地面标线，不重新设计道路、路缘、便道、桥面、开口或地面网格。
+- 若已有完整 street Spec，复制最新版本，只修改标线字段及直接相关证据；保存为新的版本号，不覆盖旧文件。
+- 不根据道路常识补标线。没有观测、证据不足、单帧反光或阴影都不等于真实标线。
+- 所有最终 JSON 必须由保存到 scripts/ 的脚本生成，并记录输入、输出、数量和关键测量值。
+- 不得只在最终 JSON 中手工填坐标；必须能重放到诊断图、测量 JSON、Spec 和复核结果。
+
+## 2. 输入与统一坐标
+
+1. 读取项目实际版本化输入：world、camera_specs、static_fused、ground_surface、annotations、最新 street Spec、路缘和路面板。
+2. 从最新 world 文件取 street_axis_xy 和 street_lateral_xy：
+   - s 沿道路方向。
+   - t 沿横向，左正右负。
+   - xy = s * street_axis_xy + t * street_lateral_xy。
+   - [s,t] = [dot(xy, street_axis_xy), dot(xy, street_lateral_xy)]。
+3. 每次构建网格时都断言 st -> xy -> st 的往返误差，实际案例为 3.55e-15 m。
+4. 图像落地点一律与 Ground.z(x,y) 的实测地面相交，不能直接假设 z=0，也不能用旧数据库平面。
+
+## 3. 先生成可复验诊断底图
+
+使用单独诊断脚本生成两类俯视图，二者共享相同 [s,t] 范围、网格和路缘边界：
+
+- 点云高度图：融合 LiDAR 点按高度着色，用于确认路面、路缘台阶、障碍和遮挡。
+- 地面颜色正射图：把每个地面格投到相机，选择最近、可见且未被深度图遮挡的帧，保存 RGB。
+
+实际采用的网格与遮挡策略：
+
+- 网格步长：0.05 m。
+- 道路覆盖范围：s=-2 到 66 m，t=-8 到 12 m。
+- 每个地面格使用相机 K 和外参投影到 15 帧。
+- 原始逐像素深度用于遮挡判定：地面射线深度与观测深度之差超过 0.22 + 0.02 * depth 时，该帧该格不可见。
+- 只有至少一帧无遮挡可见的地面格才进入颜色测量。
+- 实际场景中 212,920 个路面格有 197,613 个可见，覆盖率 92.81%；剩余 15,307 个保持空白，不补线。
+
+诊断产物必须同时保留：
+
+- 全路段颜色和高度图。
+- approach、gate plaza、far road 等分段图。
+- 黄虚线、箭头等重点区域的局部放大图。
+- 对应原图参考帧。
+- 数值网格 NPZ：s、t、rgb、nearest_frame、seen_count、occluded_count、ground_z、road_mask。
+- grid_metadata.json：转换公式、网格原点/步长、帧清单、可见性规则和分段范围。
+
+## 4. 候选清单与多帧确认
+
+1. 用局部沥青作为背景：按约 2 m 的 s 区间统计道路内可见格的中位亮度，不能只用全图固定 RGB 阈值。
+2. 白色候选：相对局部沥青显著更亮、低饱和度。
+3. 黄色候选：R>G>B，且相对局部沥青的 R-B 色差和亮度都升高。
+4. 先做连通域筛选，保存所有候选、面积、s/t 范围、最近帧和可见格数。
+5. 对候选回到 15 帧逐帧投影确认：
+   - 每帧都重新计算该走廊的局部沥青参考色。
+   - 至少两帧在同一实测地面格给出相同颜色结果才确认。
+   - 移动车辆造成的遮挡不会进入可见投票。
+6. 大块反光、单帧铺装纹理、路缘/土壤、远处过曝区域都列入 rejected_candidates 并写明理由。
+
+## 5. 标线量测方法
+
+### 5.1 连续双黄线和黄色虚线
+
+- 连续双黄线先建立道路中心搜索走廊，再沿 s 提取跨 t 的局部颜色剖面，找到两条相邻窄带，拟合线宽、间距和中心轨迹。
+- 真实断口、横街、停车线穿越和不可见段写入 centerline_exclusion_intervals。
+- 如果场景只有独立黄色虚线，不要用中心线常识补连续双黄线；应按每段独立测量。
+- 规则且长度一致的虚线才能用一个 style=dashed；长度和间隔不一致时，优先将每个可见段写成独立 style=solid 条目。
+- 实测案例有三条黄虚线，分别由 3、6、10 个以上可见帧支持；每条保存独立 s 范围、端点和平均线宽。
+
+### 5.2 白色和黄色实线
+
+- 对每条线从局部横断面测得中心线和线宽。
+- 长直线可由多个截面稳健拟合；弯折、避让和端点使用实测控制点。
+- 每条线必须有可见起止依据；遇到遮挡、开口或其他标线停止，除非多帧证明可连续跨越。
+
+### 5.3 斑马线
+
+- 从实测地面四角确定边界，不强制矩形或与路缘正交。
+- 沿横断面统计条带中心、条宽、节距、可见条数和 stripe_fraction。
+- 车辆遮挡造成的缺失必须由前后帧补证。
+- 规则生成器能表达的才用 crosswalk；实际条数或弯曲轮廓需精确保留时用 reviewed_crosswalks，且不能重复表示。
+
+### 5.4 文字和符号
+
+- road_symbols 只填写工具原生支持且确认可见的类型；没有时保持空列表。
+- 自定义文字若需要笔画表达，应逐笔写 lane_lines，并逐字复核；看不清不补字。
+- 填充型道路箭头不要用恒宽 lane_lines 硬拼；先提取地面掩码外轮廓，再使用 filled_polygons。
+
+## 6. 填充箭头或自定义符号的完整流程
+
+1. 对 15 帧白色画漆投票取最大连通域。
+2. 将 0.05 m 网格掩码放大 4 倍，沿单元外缘而非单元中心提取轮廓。
+3. 用 OpenCV approxPolyDP 按约 0.05 m 容差简化轮廓。
+4. 转为 CCW 的 [s,t] 多边形，保存顶点数、简化前顶点数、组件面积和多边形面积。
+5. 实测案例：508 个网格、组件面积 1.27 m²、未简化 812 点、简化后 21 点、面积 1.2268 m²、误差约 3.4%。
+6. 在 Spec 中写为 road.filled_polygons，不再重复写相同形状的 lane_lines。
+
+## 7. Spec 字段写法
+
+### 7.1 连续中心线
+
+- road.centerline_points：世界 [x,y] 控制点。
+- road.centerline_evidence：连续双黄线是否存在、来源路段、断口、可见性和误差。
+- road.paint.centerline_exclusion_intervals：抑制不存在的连续中心线或保留真实缺口。
+
+### 7.2 lane_lines
+
+每个条目写：
+
+- id：唯一稳定名称。
+- points_st：[[s,t], ...]。
+- color：white 或 yellow。
+- style：solid、dashed 或 double。
+- width_m：该条线实测线宽。
+- dashed 才填写实测 dash_m、gap_m。
+- evidence、confidence。
+
+### 7.3 filled_polygons
+
+每个条目写：
+
+- id：唯一稳定名称。
+- kind：如 junction_arrow。
+- color：white 或 yellow。
+- outline_st：3 到 128 个 [s,t] 顶点，CCW，首尾不重复。
+- holes_st：可选孔洞列表；无孔时写空列表。
+- evidence：来源掩码、轮廓文件、面积、可见帧、复核图。
+- confidence：跨帧拟合使用 triangulated。
+
+Blender 生成器会在 [s,t] 平面对外轮廓和孔洞三角化，再投影到 Ground.z(x,y)，生成薄漆面。
+
+### 7.4 其他字段
+
+- road.reviewed_crosswalks：存在真实斑马线时填写；无则为空列表。
+- road.road_symbols：只写原生支持的符号；无则为空列表。
+- road.paint.width_evidence：区分实测宽度和 schema 默认但未观测的宽度。
+- road.paint.marking_inventory：闭合记录确认项、未确认项、拒绝候选、可见性和证据路径。
+
+## 8. 当前生成器的重要限制
+
+1. apply_static_v010 会删除中心落在 centerline_exclusion_intervals 内的所有黄色连通块，不能区分默认连续双黄线和显式黄虚线。
+   - 若同时需要全路段排除连续双黄线和保留三条显式黄虚线，必须记录 bypass。
+   - 实际采用 explicit_yellow_center_dashes_after_gap_filter：构建后只按 Spec 恢复三条黄虚线，使用同一实测地面、线宽、材质和顶面偏移。
+2. road_symbols 的原生枚举只有 bicycle；自定义填充箭头应使用 road.filled_polygons。
+3. 多帧投票网格和简化容差决定轮廓精度；小于约 0.05 m 的磨损和局部缺口不会被逐像元保留。
+4. 未观测或过曝的远段保持 not confirmed，不生成标线。
+
+## 9. 实际场景案例结果
+
+- 三条实测黄色虚线：s=6.30-7.70、10.70-12.80、15.45-17.75 m。
+- 一条白色三臂填充箭头：21 顶点，面积 1.2268 m²，至少 10 帧可见。
+- 没有确认连续双黄线、白色车道线、停车线、导流斜线、斑马线、停车位线或路面文字。
+- 远段 s=43-58 m 分辨率和曝光不足，未确认任何标线。
+- 18 个颜色候选被明确拒绝并记录原因。
+
+## 10. 推荐脚本执行顺序
+
+1. road_marking_diagnostics_v002.py：生成点云、地面颜色、可见性和遮挡网格。
+2. road_marking_candidates_v001.py：相对局部沥青提取并筛除颜色候选。
+3. fit_ground_markings_v003.py：多帧投票，拟合黄虚线与箭头的宽剖面。
+4. extract_ground_marking_polygon_v002.py：提取箭头多边形外轮廓并简化。
+5. lead_write_street_specs_v008_filled_arrow.py：生成包含 filled_polygons 的完整 street Spec。
+6. lead_write_objects_v005_filled_arrow.py：更新对象清单的 built_as。
+7. lead_write_recipe_v008_filled_arrow.py：生成引用新 Spec 的 recipe。
+8. validate_ground_marking_overlay_v005.py：把 lane_lines 和 filled_polygons 投影到近、中、远代表帧。
+9. self_check_ground_markings_v008.py：执行坐标、路面支撑、去重、候选闭合、视图和证据自检。
+
+## 11. 校验命令
+
+```bash
+astra specs check --run PROJECT --recipe derived/recipe_v008.json
+```
+
+自检必须包含：
+
+- 坐标往返误差接近机器精度。
+- 所有顶点位于建模路面内，且 Ground.z 为有限值。
+- 连续双黄线若未出现则完整排除，且没有重复绘制。
+- 每个确认标线均有匹配 built_as。
+- 所有被拒绝候选都有理由。
+- 代表性帧覆盖每个标线对象。
+- 未观测远段没有被静默补线。
+- 每个几何和宽度都可指回具体测量文件与原图。
+
+## 12. 最终交付清单
+
+- 版本化完整 street Spec。
+- 对应 objects 和 recipe 版本。
+- 地面投影 NPZ 与网格元数据。
+- 点云高度图、颜色正射图、分段图、局部放大图。
+- 候选 JSON、多帧拟合 JSON、多边形轮廓 JSON。
+- 代表帧投影叠加图。
+- 自检报告与规格检查结果。
+- 若使用 bypass，在 logs/bypasses.json 记录原因、尝试、替代做法和输出。
+
+完成标准：Spec 中每条线、每个填充轮廓、每个端点、缺口和拒绝候选都能从输入证据中复查，未观测部分没有被静默补全。
